@@ -56,11 +56,10 @@
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.halzyonnn = {
     isNormalUser = true;
-    description = "Huy Pham";
+    description = "Halzyonnn";
     extraGroups = [ "networkmanager" "wheel" ];
     packages = with pkgs; [
       kdePackages.kate
-    #  thunderbird
     ];
   };
 
@@ -73,9 +72,25 @@
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
-    git
-    vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
+    # Utilities
     fastfetch
+    nvtopPackages.full
+    curl
+    wget
+    usbutils
+
+    # Developments
+    git
+
+    # Text editors
+    kdePackages.kate
+    vim
+
+    # Desktop
+    discord
+    haruna
+
+    # Language
   ];
 
 
