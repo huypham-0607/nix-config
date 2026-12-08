@@ -11,6 +11,7 @@
       ./bluetooth.nix
       ./network.nix
       ./locale.nix
+      ./nvidia.nix
     ];
 
   # Bootloader.
