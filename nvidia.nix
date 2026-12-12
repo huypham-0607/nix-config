@@ -11,6 +11,6 @@
 
     # For sleep and resume cycle
     powerManagement.enable = true; 
-  }
+  };
 
 }
