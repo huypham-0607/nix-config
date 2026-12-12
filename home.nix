@@ -16,5 +16,23 @@
     };
   };
 
+  program.git = {
+    enable = true;
+    settings.user = {
+      name = "Halzyonnn";
+      email = "minhhuypham0607@gmail.com";
+    };
+    signing = {
+      format = "ssh";
+      key = "key::ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO8GXCUk/CGL/1oolj+gnQq4LT0M04UrxIJZdr9FrIIw minhhuypham0607@gmail.com";
+      signByDefault = true;
+    };
+  };
+
+  program.ssh = {
+    enable = true;
+    matchBlocks."*".addKeysToAgent = "yes";
+  };
+
 }
 
