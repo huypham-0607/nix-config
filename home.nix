@@ -12,11 +12,11 @@
   programs.bash = {
     enable = true;
     shellAliases = {
-      rebuild = "nixos-rebuild switch --flake ./ --sudo";
+      rebuild = "nixos-rebuild switch --flake ~/nix-config --sudo";
     };
   };
 
-  program.git = {
+  programs.git = {
     enable = true;
     settings.user = {
       name = "Halzyonnn";
@@ -29,8 +29,10 @@
     };
   };
 
-  program.ssh = {
+  services.ssh-agent.enable = true;
+  programs.ssh = {
     enable = true;
+    enableDefaultConfig = false;
     matchBlocks."*".addKeysToAgent = "yes";
   };
 
