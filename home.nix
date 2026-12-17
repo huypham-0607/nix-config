@@ -5,7 +5,21 @@
     stateVersion = "25.11";
     
     packages = with pkgs; [
+      # C++
       gcc
+      gdb
+      clang-tools
+      cmake
+      gnumake
+
+      # Python
+      python3
+      uv
+      ruff
+
+      # Nix
+      nixd
+      nixfmt
     ];
   };
 
