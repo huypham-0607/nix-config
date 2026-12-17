@@ -5,7 +5,7 @@
     stateVersion = "25.11";
     
     packages = with pkgs; [
-
+      gcc
     ];
   };
 
@@ -25,7 +25,7 @@
     signing = {
       format = "ssh";
       key = "key::ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO8GXCUk/CGL/1oolj+gnQq4LT0M04UrxIJZdr9FrIIw minhhuypham0607@gmail.com";
-      signByDefault = true;
+      signByDefault = false;
     };
   };
 
@@ -34,6 +34,23 @@
     enable = true;
     enableDefaultConfig = false;
     matchBlocks."*".addKeysToAgent = "yes";
+  };
+
+
+  catppuccin = {
+    flavor = "mocha";    # default
+    accent = "mauve";    # default
+    vscode.profiles.default = {
+      enable = true;
+      icons.enable = true;
+    };
+  };
+
+  programs.vscode = {
+    enable = true;
+    profiles.default.extensions = with pkgs.vscode-extensions; [
+      formulahendry.code-runner      
+    ];
   };
 
 }
