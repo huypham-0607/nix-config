@@ -22,6 +22,7 @@
     nixosConfigurations.halzyonnn-pc = nixpkgs.lib.nixosSystem {
       inherit system;
       modules = [
+        catppuccin.nixosModules.catppuccin
         ./configuration.nix
         home-manager.nixosModules.default
         {
