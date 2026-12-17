@@ -63,8 +63,36 @@
   programs.vscode = {
     enable = true;
     profiles.default.extensions = with pkgs.vscode-extensions; [
-      formulahendry.code-runner      
+      # C++
+      llvm-vs-code-extensions.vscode-clangd
+      vadimcn.vscode-lldb
+      ms-vscode.cmake-tools
+      divyanshuagrawal.competitive-programming-helper
+      
+      # Python / ML
+      ms-python.python
+      ms-python.vscode-pylance
+      ms-toolsai.jupyter
+      charliermarsh.ruff
+
+      # Nix
+      jnoortheen.nix-ide
+      mkhl.direnv
+
+      # Git
+      eamodio.gitlens
+      mhutchie.git-graph
+
+      # Dev tools
+      mkhl.direnv
+
+      # Misc
+      formulahendry.code-runner
+      anthropic.claude-code
     ];
+    userSettings = {
+
+    };
   };
 
 }
