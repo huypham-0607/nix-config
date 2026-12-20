@@ -3,7 +3,7 @@
     username = "halzyonnn";
     homeDirectory = "/home/halzyonnn";
     stateVersion = "25.11";
-    
+
     packages = with pkgs; [
       # C++
       gcc
@@ -23,7 +23,7 @@
     ];
   };
 
-  programs.bash = {
+  programs.fish = {
     enable = true;
     shellAliases = {
       rebuild = "nixos-rebuild switch --flake ~/nix-config --sudo";
@@ -47,13 +47,12 @@
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
-    matchBlocks."*".addKeysToAgent = "yes";
+    settings."*".AddKeysToAgent = "yes";
   };
 
-
   catppuccin = {
-    flavor = "mocha";    # default
-    accent = "mauve";    # default
+    flavor = "mocha"; # default
+    accent = "mauve"; # default
     vscode.profiles.default = {
       enable = true;
       icons.enable = true;
@@ -68,7 +67,7 @@
       vadimcn.vscode-lldb
       ms-vscode.cmake-tools
       divyanshuagrawal.competitive-programming-helper
-      
+
       # Python / ML
       ms-python.python
       ms-python.vscode-pylance
@@ -90,10 +89,9 @@
       formulahendry.code-runner
       anthropic.claude-code
     ];
-    userSettings = {
+    profiles.default.userSettings = {
 
     };
   };
 
 }
-
