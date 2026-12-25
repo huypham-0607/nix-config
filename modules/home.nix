@@ -61,6 +61,11 @@
 
   programs.vscode = {
     enable = true;
+
+    # Disable automatic updates for extensions
+    mutableExtensionsDir = false;
+    profiles.default.enableExtensionUpdateCheck = false;
+
     profiles.default.extensions = with pkgs.vscode-extensions; [
       # C++
       llvm-vs-code-extensions.vscode-clangd
